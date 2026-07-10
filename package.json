@@ -1,0 +1,26 @@
+{
+  "name": "qa-selenium-challenge",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Savyre QA Automation assessment platform — React + Vite demo with Selenium WebDriver + Mocha E2E suite",
+  "scripts": {
+    "dev": "vite",
+    "dev:e2e": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5173",
+    "test:e2e": "mocha --timeout 45000 \"tests/**/*.spec.js\"",
+    "start:e2e": "npm run dev:e2e"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "chai": "^5.1.2",
+    "mocha": "^11.1.0",
+    "selenium-webdriver": "^4.28.1",
+    "vite": "^6.0.7"
+  }
+}
