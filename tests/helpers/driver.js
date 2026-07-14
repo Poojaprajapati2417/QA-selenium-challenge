@@ -28,13 +28,16 @@ export async function createDriver() {
     '--disable-gpu',
     '--no-sandbox',
     '--disable-dev-shm-usage',
-    '--remote-debugging-port=9222',
     '--user-data-dir=/tmp/chrome-selenium-' + process.pid
   );
-  const chromeBin = process.env.CHROME_BIN || '/snap/bin/chromium';
+  // Real Chromium binary (NOT /snap/bin/chromium — that is only a snap launcher)
+  const chromeBin =
+    process.env.CHROME_BIN ||
+    '/snap/chromium/current/usr/lib/chromium-browser/chrome';
   options.setChromeBinaryPath(chromeBin);
   const chromedriverPath =
-    process.env.CHROMEDRIVER_PATH || '/snap/bin/chromium.chromedriver';
+    process.env.CHROMEDRIVER_PATH ||
+    '/snap/chromium/current/usr/lib/chromium-browser/chromedriver';
   const service = new chrome.ServiceBuilder(chromedriverPath);
   const driver = await new Builder()
     .forBrowser('chrome')
