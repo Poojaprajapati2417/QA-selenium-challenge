@@ -20,30 +20,27 @@ export function isHeadless() {
  */
 export async function createDriver() {
   const options = new chrome.Options();
-
   if (isHeadless()) {
     options.addArguments('--headless=new');
   }
-
   options.addArguments(
     '--window-size=1280,800',
     '--disable-gpu',
     '--no-sandbox',
-    '--disable-dev-shm-usage'
+    '--disable-dev-shm-usage',
+    '--remote-debugging-port=9222',
+    '--user-data-dir=/tmp/chrome-selenium-' + process.pid
   );
-
   const chromeBin = process.env.CHROME_BIN || '/snap/bin/chromium';
   options.setChromeBinaryPath(chromeBin);
-
-  const chromedriverPath = process.env.CHROMEDRIVER_PATH || '/usr/bin/chromedriver';
+  const chromedriverPath =
+    process.env.CHROMEDRIVER_PATH || '/snap/bin/chromium.chromedriver';
   const service = new chrome.ServiceBuilder(chromedriverPath);
-
   const driver = await new Builder()
     .forBrowser('chrome')
     .setChromeOptions(options)
     .setChromeService(service)
     .build();
-
   return driver;
 }
 
