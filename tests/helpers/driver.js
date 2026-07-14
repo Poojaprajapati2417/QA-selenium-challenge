@@ -16,7 +16,7 @@ export function isHeadless() {
 }
 
 /**
- * Creates a Chrome WebDriver via Selenium Manager (no manual chromedriver path).
+ * Creates a Chrome WebDriver with explicit Chrome/Chromedriver paths (CI-friendly).
  */
 export async function createDriver() {
   const options = new chrome.Options();
@@ -35,9 +35,13 @@ export async function createDriver() {
   const chromeBin = process.env.CHROME_BIN || '/snap/bin/chromium';
   options.setChromeBinaryPath(chromeBin);
 
+  const chromedriverPath = process.env.CHROMEDRIVER_PATH || '/usr/bin/chromedriver';
+  const service = new chrome.ServiceBuilder(chromedriverPath);
+
   const driver = await new Builder()
     .forBrowser('chrome')
     .setChromeOptions(options)
+    .setChromeService(service)
     .build();
 
   return driver;
