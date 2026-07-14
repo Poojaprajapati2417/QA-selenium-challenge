@@ -32,6 +32,9 @@ export async function createDriver() {
     '--disable-dev-shm-usage'
   );
 
+  const chromeBin = process.env.CHROME_BIN || '/snap/bin/chromium';
+  options.setChromeBinaryPath(chromeBin);
+
   const driver = await new Builder()
     .forBrowser('chrome')
     .setChromeOptions(options)

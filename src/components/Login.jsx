@@ -12,13 +12,16 @@ export default function Login({ onLogin }) {
     e.preventDefault();
     setError('');
 
-    if (!username.trim() || !password.trim()) {
+    const user = username.trim();
+    const pass = password.trim();
+
+    if (!user || !pass) {
       setError('Username and password are required.');
       return;
     }
 
-    if (username === VALID_USER && password === VALID_PASS) {
-      onLogin(username);
+    if (user === VALID_USER && pass === VALID_PASS) {
+      onLogin(user);
       return;
     }
 
